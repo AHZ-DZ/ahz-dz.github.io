@@ -1,0 +1,55 @@
+name: Generate File Structure
+
+on:
+  push:
+    branches: [main]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v3
+
+      - name: Generate structure.json
+        run: |
+          python3 <<EOF
+          import os, json
+
+          def scan_dir(path):
+              items = []
+              for entry in sorted(os.listdir(path)):
+                  full_path = os.path.join(path, entry)
+                  rel_path = os.path.relpath(full_path, start="facmed")
+                  if os.path.isdir(full_path):
+                      children = scan_dir(full_path)
+                      items.append({
+                          "name": entry,
+                          "type": "folder",
+                          "children": children
+                      })
+                  else:
+                      items.append({
+                          "name": entry,
+                          "type": "file",
+                          "url": f"facmed/{rel_path.replace(os.sep, '/')}"
+                      })
+              return items
+
+          structure = {
+              "name": "facmed",
+              "type": "folder",
+              "children": scan_dir("facmed")
+          }
+
+          with open("structure.json", "w") as f:
+              json.dump(structure, f, indent=2)
+          EOF
+
+      - name: Commit and push structure.json
+        run: |
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add structure.json
+          git commit -m "Update structure.json" || echo "No changes"
+          git push
