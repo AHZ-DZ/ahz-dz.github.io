@@ -753,11 +753,6 @@
       ]
     },
     {
-      "name": "Emploi de temps cours .jpg",
-      "type": "file",
-      "url": "facmed/Emploi de temps cours .jpg"
-    },
-    {
       "name": "Histoire de pharmacie",
       "type": "folder",
       "children": [
@@ -1780,11 +1775,6 @@
           ]
         }
       ]
-    },
-    {
-      "name": "promo 1ere annee 2024-2025.pdf",
-      "type": "file",
-      "url": "facmed/promo 1ere annee 2024-2025.pdf"
     },
     {
       "name": "revision",
