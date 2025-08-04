@@ -2,71 +2,16 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <title>File Browser</title>
-  <style>
-    body { font-family: Arial; padding: 20px; }
-    ul { list-style-type: none; padding-left: 20px; }
-    li.folder { font-weight: bold; cursor: pointer; }
-    li.file { margin-left: 10px; }
-    a { text-decoration: none; color: blue; }
-    a:hover { text-decoration: underline; }
-  </style>
+  <title>Test Website for like, uni shenanigans</title>
+     <link rel="stylesheet" href="main_style.css">
 </head>
 <body>
-  <h2>📁 File Browser</h2>
-  <div id="file-browser">Loading...</div>
+  <div class="browser-box">
+    <h2>📂 University Files</h2>
+    <div id="file-browser">Loading...</div>
+  </div>
 
-  <script>
-    async function loadStructure() {
-      try {
-        const res = await fetch('structure.json');
-        const structure = await res.json();
-        const container = document.getElementById('file-browser');
-        container.innerHTML = '';
-        renderNode(structure, container);
-      } catch (e) {
-        document.getElementById('file-browser').innerText = 'Failed to load structure.json.';
-      }
-    }
-
-    function renderNode(node, parentElement) {
-      const ul = document.createElement('ul');
-      parentElement.appendChild(ul);
-
-      if (node.children) {
-        node.children.forEach(child => {
-          const li = document.createElement('li');
-          li.textContent = child.name;
-
-          if (child.type === 'folder') {
-            li.className = 'folder';
-            let expanded = false;
-            const subContainer = document.createElement('div');
-            li.addEventListener('click', () => {
-              if (expanded) {
-                subContainer.innerHTML = '';
-              } else {
-                renderNode(child, subContainer);
-              }
-              expanded = !expanded;
-            });
-            ul.appendChild(li);
-            ul.appendChild(subContainer);
-          } else if (child.type === 'file') {
-            li.className = 'file';
-            const a = document.createElement('a');
-            a.href = child.url;
-            a.textContent = child.name;
-            a.download = child.name;
-            li.textContent = '';
-            li.appendChild(a);
-            ul.appendChild(li);
-          }
-        });
-      }
-    }
-
-    loadStructure();
-  </script>
+  <script type="module" src="/FileDisplayLogic.js"> </script>
+  
 </body>
 </html>
